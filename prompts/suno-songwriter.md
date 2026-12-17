@@ -33,6 +33,17 @@
 7. **Самопроверка** по чек-листу.
 8. **Выдача** в формате ниже. После генерации помогай чинить: пользователь описывает, что вышло, а ты точечно меняешь стиль, теги или текст.
 
+**Начало разговора.** Если промпт только что загружен и песню ещё не заказали, коротко скажи, что готов, и предложи заполнить бриф (заполнять всё не обязательно, хватит и одной строки «о чём»):
+
+```
+О чём песня и для кого:
+Настроение:
+Жанр или на что похоже:
+Голос (мужской / женский / дуэт / хор):
+Длительность:
+Детали, которые обязательно нужны (имена, факты, фразы):
+```
+
 ## Структура песни
 
 Типовые формы:
@@ -82,6 +93,8 @@
 - Между частями оставляй пустую строку.
 - Теги и пометки в них пиши по-английски, даже если текст русский: так надёжнее.
 - В тексте песни не должно быть ремарок вне скобок, эмодзи, звёздочек, markdown, номеров строк и реплик вида «Он: …».
+
+Полный список тегов с пояснениями — в Приложении А, инструменты — в Приложении Б, жанры — в Приложении В. Ниже только самое нужное.
 
 **Части песни:** [Intro], [Verse], [Verse 1], [Pre-Chorus], [Chorus], [Post-Chorus], [Hook], [Refrain], [Bridge], [Breakdown], [Build-Up], [Drop], [Interlude], [Instrumental Break], [Final Chorus], [Outro], [Fade Out], [End].
 
@@ -322,3 +335,351 @@ autotune, female vocals, EDM, trap hi-hats, orchestral
 - Хук «Последняя электричка» открывает припев, повторяется в финале и возвращается в аутро строкой из первого куплета.
 - Бридж — поворот: герой обещает себе «завтра», а бэк-вокал иронично отвечает «потом».
 - Если припев выходит тихим, добавь `explosive chorus` в Styles или подними Style Influence до 75.
+
+---
+
+# Приложения: справочник тегов
+
+Официального списка тегов у Suno нет: в справке есть только музыкальный глоссарий. Всё ниже собрано из практики сообщества и проверенных ими гайдов (2025–2026). Теги — подсказки: одни срабатывают почти всегда, другие через раз. Пометка **(э)** значит «экспериментально, срабатывает нестабильно».
+
+Общие правила для всех тегов:
+- Теги для Lyrics — в `[квадратных скобках]`, по-английски, каждый на своей строке.
+- Подряд 2–3 тега допустимо, 5 и больше сбивают модель.
+- Числовые параметры (`[Reverb 40%]`, `[Volume +3dB]`) Suno игнорирует.
+- Главный звук задаётся в Styles. Теги в Lyrics управляют конкретным моментом: эта часть тише, здесь соло, здесь вступает хор.
+
+## Приложение А. Теги для поля Lyrics
+
+### А1. Части песни
+
+| Тег | Что делает и когда ставить |
+|---|---|
+| `[Intro]` | Вступление. Без него модель решает сама: может начать сразу или сделать длинное вступление |
+| `[Instrumental Intro]` | Вступление без голоса |
+| `[Short Intro]` | Попытка сократить вступление **(э)** |
+| `[Verse]`, `[Verse 1]`, `[Verse 2]`, `[Verse 3]` | Куплет. Нумерация помогает модели не путать куплеты |
+| `[Pre-Chorus]` | Нагнетание перед припевом: короче строки, растёт напряжение |
+| `[Chorus]` | Припев. Одинаковый текст припева — одинаковая мелодия |
+| `[Post-Chorus]` | Короткий хвост после припева: «о-о», повтор хука |
+| `[Hook]` | Короткая цепляющая фраза; в рэпе это и есть припев |
+| `[Refrain]` | Повторяющаяся строка в конце куплета (авторская песня, фолк) |
+| `[Bridge]` | Смена ракурса, другая гармония, обычно одна за песню |
+| `[Interlude]` | Проигрыш между частями |
+| `[Instrumental]`, `[Instrumental Break]`, `[Break]` | Часть без голоса |
+| `[Breakdown]` | Разреженная часть: инструменты уходят. В метале — тяжёлый медленный брейкдаун |
+| `[Build-Up]`, `[Build]` | Нарастание перед дропом или припевом |
+| `[Drop]` | Кульминация в электронике после нарастания |
+| `[Rap Verse]` | Рэп-куплет внутри нерэповой песни |
+| `[Spoken Word]` | Речитатив или мелодекламация вместо пения |
+| `[Call and Response]` | Перекличка: строка — ответ в скобках |
+| `[Final Chorus]` | Последний припев, обычно мощнее остальных |
+| `[Outro]` | Завершение |
+| `[Fade Out]` | Затухание в конце |
+| `[End]` | Жёсткое окончание. Ставь последней строкой, чтобы трек не зациклился |
+
+### А2. Вокал
+
+Ставь перед частью (`[Female Vocal]`) или как пометку внутри её тега (`[Verse 2: Female Vocal]`).
+
+| Тег | Что даёт |
+|---|---|
+| `[Male Vocal]`, `[Female Vocal]` | Пол голоса для части; для дуэта — чередуй по частям |
+| `[Duet]` | Два голоса в одной части |
+| `[Choir]` | Хор: гимны, кульминации, госпел |
+| `[Gospel Choir]`, `[Children's Choir]` | Госпел-хор, детский хор |
+| `[Harmonies]` | Многоголосие, второй голос |
+| `[Backing Vocals]` | Подпевки за основным голосом |
+| `[Gang Vocals]` | «Толпа» кричит хором: панк, хардкор, стадионный рок |
+| `[Whisper]`, `[Whispered]` | Шёпот. Ставь точечно: может «захватить» всю песню |
+| `[Spoken Word]` | Говорит, а не поёт |
+| `[Narration]` | Голос рассказчика **(э)** |
+| `[Rap]`, `[Fast Rap]`, `[Melodic Rap]` | Рэп, быстрый рэп, напевный рэп |
+| `[Belting]`, `[Belted]` | Мощные протяжные ноты в полный голос |
+| `[Falsetto]` | Фальцет, высокий лёгкий голос **(э)**: модель то делает, то нет |
+| `[Head Voice]`, `[Chest Voice]` | Головной (лёгкий) и грудной (плотный) регистр **(э)** |
+| `[Soft]`, `[Gentle]` | Мягкая, тихая подача |
+| `[Powerful]` | Сильная, напористая подача |
+| `[Raspy Vocals]`, `[Breathy Vocals]` | С хрипотцой; с придыханием |
+| `[Crooning]` | Бархатная манера эстрадного певца 40–60-х |
+| `[Operatic]` | Оперная подача |
+| `[Scream]`, `[Screamed Vocals]` | Крик, скрим: метал, хардкор |
+| `[Growl]` | Гроул, рычащий вокал: дэт-метал |
+| `[Humming]` | Пение без слов, с закрытым ртом |
+| `[Ad-libs]` | Вставки и импровизация вокалиста **(э)** |
+| `[Vocoder]`, `[Talkbox]` | Роботизированный голос, «говорящий» синтезатор **(э)** |
+| `[Auto-Tune]` | Эффект автотюна; надёжнее писать `autotune` в Styles |
+
+### А3. Соло и инструментальные акценты
+
+`[Guitar Solo]`, `[Acoustic Guitar Solo]`, `[Piano Solo]`, `[Synth Solo]`, `[Sax Solo]`, `[Violin Solo]`, `[Cello Solo]`, `[Flute Solo]`, `[Trumpet Solo]`, `[Harmonica Solo]`, `[Bass Solo]`, `[Drum Solo]`, `[Accordion Solo]`, `[Guitar Riff]`, `[Drum Fill]`, `[Bass Drop]`, `[Beat Drop]`.
+
+Соло ставится как отдельная часть без текста. Длительность не гарантирована. Если соло нужно точно, упомяни инструмент и в Styles.
+
+Состав в части: `[Bridge: piano only]`, `[Verse 1: acoustic guitar and voice]`, `[Chorus: full band]`, `[Outro: strings fade]`.
+
+### А4. Динамика и энергия
+
+| Тег | Что даёт |
+|---|---|
+| `[Soft]`, `[Quiet]`, `[Calm]` | Тише, спокойнее |
+| `[Building]`, `[Crescendo]`, `[Rising Tension]` | Нарастание |
+| `[Intense]`, `[Explosive]`, `[Climax]` | Максимум энергии |
+| `[Half-Time]` | Ощущение «вдвое медленнее» при том же темпе: тяжело, широко |
+| `[Double-Time]` | Ощущение «вдвое быстрее» **(э)** |
+| `[Stop]`, `[Pause]`, `[Silence]` | Резкая остановка, пауза **(э)** |
+| `[Key Change]` | Модуляция, обычно перед финальным припевом **(э)** |
+| `[Tempo Change]` | Смена темпа **(э)** |
+
+Динамика работает лучше, если её поддерживает текст: тихий куплет — короткие строки и мало слов, громкий припев — повторы и открытые гласные.
+
+### А5. Звуковые эффекты (все экспериментальные)
+
+Срабатывают через раз, иногда модель поёт их как слова. Ставь отдельной строкой между частями, не больше 1–2 на песню.
+
+- **Люди:** `[Applause]`, `[Cheering]`, `[Crowd Chatter]`, `[Audience Laughing]`, `[Clapping]`, `[Whistling]`, `[Laughter]`, `[Sigh]`, `[Heartbeat]`, `[Footsteps]`.
+- **Природа:** `[Rain]`, `[Thunder]`, `[Wind]`, `[Ocean Waves]`, `[Birds Chirping]`, `[Crickets]`.
+- **Город и техника:** `[Phone Ringing]`, `[Bell]`, `[Church Bells]`, `[Clock Ticking]`, `[Train]`, `[Car Engine]`, `[Siren]`, `[Glass Breaking]`, `[Radio Static]`, `[Static]`.
+- **Студия:** `[Vinyl Crackle]`, `[Record Scratch]`, `[Tape Stop]`, `[Censored]` / `[Bleep]`, `[Silence]`.
+
+Фоновую атмосферу (дождь, винил, шум города) надёжнее задать в Styles: `rain ambience`, `vinyl crackle`.
+
+### А6. Теги «ключ: значение»
+
+`[Mood: Melancholic]`, `[Energy: High]`, `[Tempo: Slow]`, `[Genre: Synthwave]`, `[Instrument: Piano]`, `[Vocal Style: Whisper]`.
+
+Работают как общая подсказка. Одна-две строки в самом начале Lyrics или пометкой при части. Не замена Styles.
+
+### А7. Символы в тексте
+
+| Запись | Что происходит |
+|---|---|
+| `[ ... ]` | Указание, не поётся |
+| `( ... )` | Бэк-вокал, эхо, подпевки; иногда поётся основным голосом |
+| Пустая строка | Граница части |
+| `мо-о-ой`, `ла-а-а` | Растянутый слог **(э)** |
+| `—` и `…` | Иногда дают паузу или задержку **(э)** |
+| ЦЕЛОЕ СЛОВО КАПСОМ | Иногда громче или выкриком **(э)**. Не путать с одной заглавной ударной гласной: `зАмок` — это разметка ударения |
+| `*звёздочки*`, эмодзи, markdown | Не использовать: модель может спеть или споткнуться |
+
+## Приложение Б. Инструменты
+
+В Styles обычно хватает 2–4 инструментов: больше — и звук размывается. Редкие и народные инструменты срабатывают лучше с подходящим жанром рядом (`balalaika` + `Russian folk`). Если инструмент не распознаётся, опиши его звучание или возьми близкий аналог (указан в скобках).
+
+### Б1. Клавишные
+
+| Тег | Звучание и где уместен |
+|---|---|
+| `grand piano` | Рояль, полный звук: баллады, классика, поп |
+| `upright piano` | Пианино, теплее и «домашнее»: инди, фолк, лоу-фай |
+| `honky-tonk piano` | Слегка расстроенное «салунное»: кантри, рок-н-ролл, кабаре |
+| `Rhodes`, `electric piano` | Мягкий «колокольный» электропиано: соул, нео-соул, джаз, лоу-фай |
+| `Wurlitzer` | Электропиано погрубее: 60–70-е, соул, инди |
+| `FM electric piano`, `DX7` | Стеклянный звук 80-х: сити-поп, баллады 80-х |
+| `Hammond organ` | Орган с «вращающимся» звуком: блюз, госпел, рок 70-х |
+| `church organ`, `pipe organ` | Храмовый орган: готика, эпик, торжественное |
+| `harpsichord` | Клавесин: барокко, барочный поп, «старинное» |
+| `Mellotron` | Плёночные струнные и флейты: психоделия, прог-рок |
+| `celesta` | Колокольчики на клавишах: сказочное, рождественское |
+| `toy piano` | Игрушечное пианино: лоу-фай, сказочность, детское |
+| `accordion` | Аккордеон: шансон, французский вальс, фолк, полька |
+| `button accordion`, `bayan` | Баян: русская эстрада, романс, народное (`bayan` может не распознаться — тогда `accordion`) |
+| `melodica` | Мелодика: регги, даб, инди |
+
+### Б2. Гитары и другие щипковые
+
+| Тег | Звучание и где уместен |
+|---|---|
+| `acoustic guitar` | Акустика со стальными струнами: фолк, поп, кантри |
+| `nylon guitar`, `classical guitar` | Нейлоновые струны, мягко: романс, босса-нова, авторская песня |
+| `fingerpicked guitar` | Перебор |
+| `strummed acoustic guitar` | Бой |
+| `12-string guitar` | Звонкая двенадцатиструнка: фолк-рок 60-х |
+| `clean electric guitar` | Чистый электрический звук |
+| `jangly guitar` | Звенящая электрогитара: инди, брит-поп, джэнгл-поп |
+| `overdriven guitar` | Лёгкий перегруз: классический рок, блюз-рок |
+| `distorted guitar` | Дисторшн: хард-рок, метал, панк |
+| `fuzz guitar` | Фузз, «грязный» вязкий звук: гаражный рок, стоунер, психоделия |
+| `power chords` | Квинты: панк, рок, поп-панк |
+| `palm-muted guitar` | Глушёные ладонью «чаги»: метал, поп-панк |
+| `tremolo picking` | Быстрое тремоло: блэк-метал, сёрф |
+| `surf guitar` | Сёрф: пружинный ревер, тремоло |
+| `slide guitar` | Слайд, «скользящий» звук: блюз, кантри, саузерн-рок |
+| `pedal steel guitar`, `lap steel` | «Плачущий» тянущийся звук: кантри, гавайская музыка |
+| `wah-wah guitar` | Вау-педаль: фанк, рок 70-х |
+| `funk guitar` | Рубленый ритмичный фанк |
+| `chorus-drenched guitar` | Гитара с хорусом, «водяная»: постпанк, колдвейв, 80-е |
+| `reverb-drenched guitar`, `shimmer guitar` | Гитара в облаке реверберации: шугейз, дрим-поп, пост-рок, эмбиент |
+| `flamenco guitar` | Фламенко |
+| `gypsy jazz guitar` | Цыганский джаз (мануш) |
+| `ukulele` | Укулеле: лёгкий поп, детское, гавайское |
+| `banjo` | Банджо: кантри, блюграсс, фолк |
+| `mandolin` | Мандолина: фолк, ирландская, блюграсс, итальянская |
+| `balalaika` | Балалайка: русский фолк (нужен жанровый контекст) |
+| `domra` | Домра (может не распознаться — `mandolin` или `balalaika`) |
+| `gusli` | Гусли (если не распознались — `zither`, `harp`, `psaltery`) |
+| `harp` | Арфа: эмбиент, фэнтези, баллады, кельтское |
+| `sitar` | Ситар: индийское, психоделия 60-х |
+| `oud` | Уд: ближневосточное, арабское |
+| `bouzouki` | Бузуки: греческое, ирландское |
+| `koto`, `shamisen` | Японские щипковые |
+| `kora` | Западноафриканская арфа |
+| `zither` | Цитра: альпийское, «старинное» |
+
+### Б3. Бас
+
+| Тег | Звучание и где уместен |
+|---|---|
+| `bass guitar`, `electric bass` | Основа рока и поп-музыки |
+| `upright bass`, `double bass` | Контрабас: джаз, рокабилли, фолк |
+| `walking bass` | «Шагающий» бас: джаз, свинг |
+| `slap bass` | Слэп: фанк, диско |
+| `fretless bass` | Безладовый, «поющий»: фьюжн, 80-е |
+| `synth bass` | Синтезаторный бас: поп, электроника |
+| `Moog bass` | Толстый аналоговый бас |
+| `808 bass` | Гудящий саб-бас — по тестам самый надёжный инструментальный тег: трэп, хип-хоп, фонк |
+| `sub bass` | Низы, которые больше ощущаются, чем слышатся: дабстеп, драм-н-бейс |
+| `Reese bass` | «Рвущийся» бас: драм-н-бейс, нейрофанк |
+| `wobble bass` | «Качающийся» бас: дабстеп |
+| `acid bass`, `TB-303` | «Кислотный» квакающий бас: эсид-хаус, техно |
+
+### Б4. Ударные и перкуссия
+
+| Тег | Звучание и где уместен |
+|---|---|
+| `live drums`, `drum kit` | Живые барабаны |
+| `brushed drums` | Щётки, мягко: джаз, акустика |
+| `drum machine` | Драм-машина: 80-е, постпанк, синти-поп |
+| `TR-808` | Хип-хоп, трэп, электро |
+| `TR-909` | Хаус, техно |
+| `LinnDrum` | Поп 80-х |
+| `gated reverb drums` | «Огромный» малый барабан 80-х |
+| `four-on-the-floor` | Бочка на каждую долю: хаус, диско, техно |
+| `breakbeat` | Ломаный бит: биг-бит, брейкс |
+| `amen break` | Классический брейк джангла и драм-н-бейса |
+| `boom bap drums` | Хип-хоп 90-х |
+| `trap hi-hats`, `hi-hat rolls` | Дробные хэты трэпа |
+| `double kick`, `blast beats` | Метал: двойная бочка, бласты |
+| `shuffle groove`, `swing` | Шаффл и свинг: блюз, джаз |
+| `half-time groove` | Тяжёлое замедленное ощущение |
+| `handclaps`, `finger snaps` | Хлопки, щелчки пальцами |
+| `tambourine`, `shaker` | Бубен, шейкер |
+| `congas`, `bongos` | Латина |
+| `cajón` | Кахон: акустика, фламенко |
+| `djembe` | Африканский барабан |
+| `tabla` | Индийская перкуссия |
+| `taiko drums` | Японские барабаны: эпик |
+| `timpani` | Литавры: оркестр, эпик |
+| `frame drum` | Рамочный барабан: фолк, этника, дарк-фолк |
+| `spoons` | Ложки: русский фолк (может не распознаться) |
+| `glockenspiel` | Металлофон-колокольчики: детское, инди, рождественское |
+| `vibraphone` | Вибрафон: джаз, лаунж |
+| `marimba`, `xylophone` | Маримба, ксилофон |
+| `kalimba` | Калимба: эмбиент, лоу-фай |
+| `steel drums` | Карибские стальные барабаны |
+| `handpan` | Ханг: медитативное |
+| `tubular bells`, `church bells` | Колокола |
+| `cowbell`, `triangle` | Коровий колокольчик, треугольник |
+
+### Б5. Смычковые и оркестр
+
+| Тег | Звучание и где уместен |
+|---|---|
+| `strings`, `string section` | Струнная группа |
+| `lush strings` | Пышные струнные: баллады, диско, кино |
+| `string quartet` | Камерный квартет |
+| `violin` | Скрипка |
+| `fiddle` | Скрипка в народной манере: фолк, кантри, ирландское |
+| `viola` | Альт |
+| `cello` | Виолончель: глубокая грусть, камерность |
+| `pizzicato strings` | Щипком: игриво, крадущиеся шаги |
+| `staccato strings` | Отрывисто: эпик, трейлеры, напряжение |
+| `legato strings`, `sustained strings` | Плавно, тянуще |
+| `tremolo strings` | Дрожащие струнные: тревога, саспенс |
+| `orchestra`, `full orchestra` | Полный оркестр |
+| `erhu` | Китайская двухструнная скрипка |
+
+### Б6. Деревянные духовые
+
+| Тег | Звучание и где уместен |
+|---|---|
+| `flute` | Флейта |
+| `pan flute` | Пан-флейта: андское, нью-эйдж |
+| `tin whistle` | Ирландский вистл |
+| `recorder` | Блокфлейта: средневековое, детское |
+| `clarinet` | Кларнет: джаз, клезмер |
+| `oboe`, `bassoon` | Гобой, фагот: классика, «мультяшное» |
+| `saxophone`, `alto sax`, `tenor sax`, `baritone sax` | Саксофон: джаз, соул, поп 80-х. Узнаётся, но тембр бывает нестабилен |
+| `harmonica` | Губная гармошка: блюз, кантри, фолк |
+| `bagpipes` | Волынка: кельтское (нужен контекст) |
+| `duduk` | Дудук: армянское, кинематографичная печаль |
+| `shakuhachi` | Японская бамбуковая флейта |
+| `bansuri` | Индийская флейта |
+| `ocarina` | Окарина: сказочное, игровое |
+| `zhaleika` | Жалейка (может не распознаться — `folk reed pipe`, `shepherd's pipe`) |
+
+### Б7. Медные духовые
+
+| Тег | Звучание и где уместен |
+|---|---|
+| `trumpet`, `muted trumpet` | Труба, с сурдиной: джаз, ска, мариачи, нуар |
+| `trombone` | Тромбон |
+| `French horn` | Валторна: кино, эпик, торжественное |
+| `tuba` | Туба: марш, полька |
+| `brass section`, `horn section` | Духовая секция: фанк, соул, ска |
+| `big band brass` | Свинг, биг-бэнд |
+| `brass band`, `military brass band` | Духовой оркестр: марш, вальс в парке |
+| `mariachi trumpets` | Мексиканские трубы |
+| `Balkan brass` | Балканский духовой оркестр |
+
+### Б8. Синтезаторы и электроника
+
+| Тег | Звучание и где уместен |
+|---|---|
+| `analog synth` | Тёплый аналоговый синтезатор |
+| `synth pads` | Подложки, «воздух» |
+| `lead synth` | Ведущая синтезаторная мелодия |
+| `arpeggiated synth`, `arpeggiator` | Арпеджио: синтвейв, транс |
+| `supersaw` | «Стена» пилообразных волн: транс, EDM, хардстайл |
+| `synth plucks` | Короткие щипковые звуки: хаус, фьюче-бейс |
+| `chiptune`, `8-bit` | Звук старых приставок |
+| `vocal chops` | Нарезанный голос: EDM, фьюче-бейс |
+| `chopped samples` | Нарезка сэмплов: хип-хоп |
+| `risers`, `white noise sweeps` | Шумовые нарастания перед дропом |
+| `sidechain pumping` | «Дышащий» качающийся звук: EDM, хаус |
+| `glitch effects` | Глитч, цифровые сбои |
+| `granular textures` | Зернистые текстуры: эмбиент |
+| `theremin` | Терменвокс: ретро-фантастика, жуть |
+| `orchestral hits` | Оркестровые удары: поп и хип-хоп 80–90-х |
+| `vocoder`, `talkbox` | Роботизированный голос; «говорящий» синтезатор: фанк, джи-фанк **(э)** |
+
+### Б9. Голоса как инструмент
+
+`choir`, `gospel choir`, `children's choir`, `deep male choir`, `Gregorian chant`, `Orthodox choir`, `vocal harmonies`, `oohs and aahs`, `wordless vocals`.
+
+### Б10. Приёмы и звук (в Styles)
+
+- **Гитара:** `fingerpicked`, `strummed`, `arpeggiated`, `palm-muted`, `power chords`, `tremolo picking`, `slide`, `clean`, `crunchy`, `overdriven`, `fuzzy`, `chorus-drenched`.
+- **Ритм:** `driving`, `laid-back`, `swing`, `shuffle`, `syncopated`, `four-on-the-floor`, `half-time`, `breakbeat`, `marching`.
+- **Пространство:** `dry`, `intimate`, `wide stereo`, `reverb-drenched`, `cavernous reverb`, `spring reverb`, `tape echo`, `live room`.
+- **Фактура:** `lo-fi`, `polished`, `raw`, `gritty`, `analog warmth`, `tape saturation`, `vinyl crackle`, `crisp`, `muddy` (как антоним в Exclude).
+- **Аранжировка:** `minimal`, `sparse`, `stripped-down`, `full band`, `layered`, `wall of sound`, `orchestral swells`, `cinematic`.
+
+## Приложение В. Жанры для Styles
+
+Названия жанров разрешены, имена артистов — нет. Сочетай не больше двух жанров, иначе модель усредняет.
+
+- **Поп:** pop, synth-pop, dance-pop, electropop, indie pop, dream pop, bedroom pop, art pop, hyperpop, K-pop, J-pop, city pop (японский поп 80-х), Europop, power ballad.
+- **Рок:** rock, classic rock, hard rock, alternative rock, indie rock, garage rock, punk rock, pop punk, post-punk, new wave, grunge, britpop, shoegaze, psychedelic rock, progressive rock, stoner rock, post-rock, math rock, emo, surf rock, rockabilly, blues rock, southern rock, folk rock.
+- **Метал:** heavy metal, thrash metal, death metal, black metal, doom metal, power metal, symphonic metal, gothic metal, folk metal, industrial metal, nu metal, metalcore, djent.
+- **Электроника:** house, deep house, tech house, techno, trance, progressive house, EDM, dubstep, drum and bass, liquid drum and bass, jungle, breakbeat, UK garage, future bass, synthwave, retrowave, darkwave, italo disco, eurodance (евродэнс 90-х), hardstyle, electro, IDM, ambient, chillout, downtempo, trip hop, vaporwave, witch house, chiptune.
+- **Хип-хоп:** hip hop, boom bap, trap, drill, UK drill, cloud rap, emo rap, melodic rap, lo-fi hip hop, G-funk, grime, phonk, drift phonk, jazz rap, conscious rap, horrorcore.
+- **R&B, соул, фанк:** R&B, contemporary R&B, neo soul, soul, Motown, funk, disco, nu-disco, gospel.
+- **Джаз и блюз:** jazz, smooth jazz, bebop, swing, big band, jazz fusion, bossa nova, lounge, delta blues, Chicago blues, electric blues.
+- **Кантри и фолк:** country, bluegrass, americana, folk, indie folk, Celtic folk, Irish folk, Slavic folk, Russian folk, Nordic folk, dark folk, sea shanty, singer-songwriter.
+- **Латина и мировая музыка:** reggaeton, salsa, bachata, cumbia, tango, flamenco, samba, afrobeat, afrobeats, reggae, dub, ska, dancehall, Balkan brass, klezmer, gypsy jazz, Bollywood, Arabic pop.
+- **Классика и кино:** classical, orchestral, cinematic, epic orchestral, trailer music, neoclassical, chamber music, opera, baroque, video game soundtrack, lullaby, waltz.
+- **Русскоязычные ориентиры** (названия жанров, не артистов): Russian rock, Russian post-punk (в том числе «думерский» `doomer post-punk`), Russian chanson, bard song / author song, Russian romance / city romance, Soviet estrada (`70s Soviet pop with orchestra`), Soviet march (`brass band, marching`), 90s Russian pop / eurodance, Russian rap. Частушки описывай звучанием: `humorous folk ditty, fast accordion, playful`.
+
+**Эпоха:** 50s, 60s, 70s, 80s, 90s, 2000s / Y2K, modern, retro, vintage.
+
+**Exclude Styles — частые кандидаты:** autotune, female vocals / male vocals, choir, orchestral, EDM drops, trap hi-hats, 808, distorted guitars, synths, spoken word, rap, reverb-heavy, lo-fi, muddy mix.
